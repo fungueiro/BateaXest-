@@ -56,7 +56,8 @@ Y cuando no hay sitio se **amontonan**: se cuelgan varias del mismo punto y se
 **rarean** (reparten) más adelante. Eso no es un caso raro que pueda caer en "sin
 ubicar" — es cómo se trabaja, así que el plano tiene que admitirlo y avisar de la
 densidad. Al rarearlas conservan su lote, y con él color, fecha y notas: son las
-mismas cuerdas cambiando de sitio.
+mismas cuerdas cambiando de sitio. En **Recolocar**, cada punto marcado da **una** cuerda: de un montón
+sale una y las demás se quedan (para sacar otra, se vuelve a marcar).
 
 En los aleros normalmente no se amarran cuerdas, pero puede hacerse en ciertos momentos.
 

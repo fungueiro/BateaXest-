@@ -902,8 +902,9 @@ function GestionBatea({ db }) {
     if (reub.sel.size) { // punto libre: mueve la primera del grupo (orden de selección)
       const from = reub.sel.values().next().value;
       mover(b, from, k);
+      // Una cuerda por marca: de un montón sale una y el resto se queda (rarear).
       const sel = new Set(reub.sel);
-      if (!b.celdas[from]) sel.delete(from);
+      sel.delete(from);
       setBateas(bs); setReub({ ...reub, sel });
     }
   };
@@ -951,8 +952,9 @@ function GestionBatea({ db }) {
         if (b.celdas[k] || b.bloq?.[k]) continue;
         const from = sel.values().next().value;
         mover(b, from, k);
-        // Un punto amontonado sigue dando cuerdas: se queda en el grupo hasta vaciarse
-        if (!b.celdas[from]) sel.delete(from);
+        // Una cuerda por marca: un montón de 2 marcado da una y conserva la otra.
+        // Para sacar otra del mismo punto, se vuelve a marcar.
+        sel.delete(from);
       }
       setBateas(bs); setReub({ ...reub, sel });
     }
@@ -1441,8 +1443,8 @@ function GestionBatea({ db }) {
                 {reub.cat
                   ? `Ubicando ${CAT[reub.cat].label} sin ubicar (quedan ${b.extra[reub.cat]}): pulsa zonas libres del plano.`
                   : reub.sel.size
-                    ? `${reub.sel.size} cuerdas en el grupo: cada pulsación (o arrastre) sobre zonas libres las va colocando, en orden de selección. Lote y nota se conservan.`
-                    : "Selecciona cuerdas (clic o arrastre) para formar el grupo; luego pulsa/arrastra sobre zonas libres para moverlas."}
+                    ? `${reub.sel.size} cuerdas en el grupo: cada pulsación (o arrastre) sobre zonas libres las va colocando, en orden de selección. De un montón sale una y el resto se queda. Lote y nota se conservan.`
+                    : "Selecciona cuerdas (clic o arrastre) para formar el grupo; luego pulsa/arrastra sobre zonas libres para moverlas. Cada punto marcado da una cuerda: en un montón, las demás se quedan."}
                 {" · "}Puntos libres: <b>{fmtN(Math.max(0, libres(b)))}</b>
               </p>
               {extraTot(b) > 0 && !reub.sel.size && (
