@@ -1237,9 +1237,11 @@ function GestionBatea({ db }) {
       };
       pend.sel.forEach(quitarUna);
       let falta = resto;
-      // Lo que falte sale de los montones que hay bajo lo ya marcado
+      // Lo que falte sale de los montones que hay bajo lo ya marcado: cualquier punto
+      // marcado que aún tenga cuerda de esta clase (un montón de 2 ya bajó a 1 en la
+      // primera pasada, y esa que queda también vale).
       while (falta > 0) {
-        const k = [...pend.sel].find((x) => cant(b, x) > 1);
+        const k = [...pend.sel].find((x) => b.celdas[x] === f.cat);
         if (!k) break;
         quitarUna(k); falta--;
       }
@@ -1826,6 +1828,11 @@ function GestionBatea({ db }) {
               </h2>
               <p style={{ color: C.mut, fontSize: 13, margin: "0 0 12px" }}>
                 Fase {pend.fase + 1} de {pend.fases.length} · marcadas {pend.sel.size} / {f.n}
+                {f.modo !== "poner" && (() => {
+                  // Un punto amontonado lleva varias cuerdas: lo que cuenta es cuántas hay bajo lo marcado.
+                  const bajo = [...pend.sel].reduce((x, k) => x + cant(b, k), 0);
+                  return bajo !== pend.sel.size ? <> · <b style={{ color: bajo >= f.n ? C.foam : C.text }}>{fmtN(bajo)} cuerdas</b> bajo lo marcado (hay montones)</> : null;
+                })()}
                 {f.modo === "poner" && <> · puntos libres en {b.nombre}: <b>{fmtN(Math.max(0, libres(b)))}</b></>}
                 {f.modo === "poner" && falta > 0 && <> · lo que no quepa se amontona sobre lo marcado</>}
               </p>
